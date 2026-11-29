@@ -1,6 +1,6 @@
 # 0016. Spaces are kept apart, and people control them
 
-Date: 2026-11-11 · Status: Accepted
+Date: 2026-11-11 · Status: Accepted; editing transactions amended by [0036](0036-edit-delete-and-hide-transactions.md)
 
 ## Context
 
@@ -15,3 +15,7 @@ Data is never shared between spaces: nothing is read or copied from one space in
 - A restore of a kept copy goes back into its own space only.
 - The vault and Google Drive locations gain a delete call; backups in a phone folder are left for the person to manage.
 - Deleting everything also deletes the database key, so nothing left behind could be opened.
+
+## Amendment, 2026-11-29
+
+[0036](0036-edit-delete-and-hide-transactions.md) amends "Transactions are never edited": one typed in by hand can be edited and deleted, and kept for 30 days in Recently deleted, next to the spaces there. One read from a message or a statement is still only recategorised, moved to another space, or hidden from totals.
