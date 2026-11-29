@@ -23,13 +23,13 @@ The server needs none of what is in clear. It already has, from each signed requ
 ### The batch, format 2
 
 ```
-byte 0       2, the format (format 1, today's, always starts with 0)
+byte 0       2, the format (format 1, the one before this, always starts with 0)
 bytes 1-16   salt: 16 random bytes, new for each batch
 bytes 17-    AES-256-GCM of  [the file's length, 4 bytes] [the .pcshare file] [zeros]
 last 16      the GCM tag
 ```
 
-The whole body is exactly one size step, 1, 2, 4 … 1024 KiB, so the largest file a batch holds is 1 MiB less 37 bytes. The associated data is the first 17 bytes, so the format and the salt cannot be changed either. The `.pcshare` file inside is the same file as today, sealed as today; nothing about it changes.
+The whole body is exactly one size step, 1, 2, 4 … 1024 KiB, so the largest file a batch holds is 1 MiB less 37 bytes. The associated data is the first 17 bytes, so the format and the salt cannot be changed either. The `.pcshare` file inside is the same file as before, sealed as before; nothing about it changes.
 
 `X-PC-Batch` becomes a random id of its own (16 random bytes, 22 characters), not the file's id, so nothing in the seal shows outside it.
 
