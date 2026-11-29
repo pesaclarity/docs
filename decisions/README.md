@@ -19,9 +19,9 @@ Architecture decision records (ADRs): one short file per decision that is expens
 | [0013](0013-review-only-accounts.md) | Review-only accounts | Accepted |
 | [0014](0014-rates-of-the-day.md) | Each amount at the rates of its day | Accepted |
 | [0015](0015-gifts-not-a-paywall.md) | Gifts, not a paywall | Accepted |
-| [0016](0016-spaces-kept-apart.md) | Spaces are kept apart, and people control them | Accepted |
+| [0016](0016-spaces-kept-apart.md) | Spaces are kept apart, and people control them | Accepted; editing transactions amended by 0036 |
 | [0017](0017-ask-on-the-phone.md) | Ask: questions answered on the phone by two tiny models | Accepted |
-| [0018](0018-double-entry-journal.md) | A double-entry journal is the source of truth for money | Accepted |
+| [0018](0018-double-entry-journal.md) | A double-entry journal is the source of truth for money | Accepted; amended by 0036 |
 | [0019](0019-on-device-ml-without-google.md) | On-device ML without Google: one runtime for Play and F-Droid | Accepted |
 | [0020](0020-rayo-our-own-inference-engine.md) | rayo: our own inference engine in C89 replaces TFLite | Accepted |
 | [0021](0021-small-language-models-on-rayo.md) | Small language models on rayo, on the CPU | Proposed |
@@ -39,4 +39,5 @@ Architecture decision records (ADRs): one short file per decision that is expens
 | [0033](0033-group-sync-server-on-celld.md) | Group sync server on celld | Accepted; hosting replaced by 0035 |
 | [0034](0034-privacy-first-web-statement-analyser.md) | Privacy-first web statement analyser | Accepted |
 | [0035](0035-group-sync-through-the-backend.md) | Group sync through the backend, not a separate server | Accepted; what the server sees amended by 0037 |
+| [0036](0036-edit-delete-and-hide-transactions.md) | Editing, deleting and hiding transactions | Accepted |
 | [0037](0037-group-sync-batches-sealed-whole.md) | Group sync batches sealed whole: no size or header for the server | Accepted |

@@ -1,6 +1,6 @@
 # 0018. A double-entry journal is the source of truth for money
 
-Date: 2026-11-14 · Status: Accepted
+Date: 2026-11-14 · Status: Accepted; amended by [0036](0036-edit-delete-and-hide-transactions.md)
 
 ## Context
 
@@ -33,3 +33,7 @@ Each space keeps a double-entry journal. Every money event is one journal entry 
 - A permanent replay test feeds a messy synthetic month (unparsed messages, Fuliza, transfers, a wrong typed balance, duplicate import) and checks every account against its reported balances.
 - Home shows uncertainty plainly ("KES 12,400 not yet sorted") rather than a confident wrong number.
 - Prior art: GnuCash, Beancount and ledger-cli balance assertions, Firefly III.
+
+## Amendment, 2026-11-29
+
+[0036](0036-edit-delete-and-hide-transactions.md) amends "Append-only". Journal entries are still never edited, and a change is still a reversal plus a new entry. What changes is "the rule that transactions are never edited": a transaction typed in by hand can now be edited and deleted (the journal reverses its entry and posts the new one), and one read from a message or a statement keeps its amount and date but can be hidden from totals, which posts its other side to a new equity account, **Left out of totals**, instead of its category, so its account's balance and the balance check stay as the message says.
