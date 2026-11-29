@@ -1,8 +1,8 @@
 # 0038. Quotas for group sync
 
-Date: 2026-11-29 · Status: Proposed · Amends [0033](0033-group-sync-server-on-celld.md) and [0035](0035-group-sync-through-the-backend.md) (what is kept of the licence, and retention) · Builds on [0031](0031-group-budgets.md) and [0032](0032-annual-licence.md)
+Date: 2026-11-29 · Status: Accepted · Amends [0033](0033-group-sync-server-on-celld.md) and [0035](0035-group-sync-through-the-backend.md) (what is kept of the licence, and retention) · Builds on [0031](0031-group-budgets.md) and [0032](0032-annual-licence.md)
 
-The owner asked for quotas on group sync, so that one licence or one space cannot take unbounded storage or capacity. The numbers below are proposed here. They are settings, so they can change without a release. The backend change is [pesaclarity-backend #81](https://github.com/pesaclarity/pesaclarity-backend/pull/81), not merged. Nothing is deployed.
+The owner asked for quotas on group sync, so that one licence or one space cannot take unbounded storage or capacity. The owner decided this on 29 November 2026 and approved the quotas as proposed here, including the licence's keyed digest and the rule that deletes what everyone has pulled early in a space more than half full. The numbers are settings, so they can change without a release. The backend change is merged into `dev` ([pesaclarity-backend #81](https://github.com/pesaclarity/pesaclarity-backend/pull/81)). Nothing is deployed.
 
 ## Context
 
