@@ -98,7 +98,7 @@ A pull answer gains one field, `"missed": true|false`. Today's app ignores field
 
 ## What the app must change
 
-None of this is built. Only the server changes in this record.
+Built in [pesaclarity-app #494](https://github.com/pesaclarity/pesaclarity-app/pull/494), not merged yet. Group sync stays off in builds unless turned on.
 
 1. **Read `missed`.** `GroupSyncClient.pull` puts it in `SyncPull`. `GroupSync._pull` carries it to `SyncResult`. The sync status then says, for example: "Some updates waited too long on the server for this phone and were dropped. Ask Achieng to send you everything again."
 2. **Send everything again.** Add an action on the owner's phone, and on any member's, that sets `share_peers.sent_up_to` to 0 for that member. The next sync then sends the whole change log. Merging ignores what the member already has, because changes are keyed by their clock. Until the protocol can ask for this itself, the member asks the owner. A later sealed "please resend" message could make it automatic.
