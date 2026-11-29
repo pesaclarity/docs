@@ -40,3 +40,4 @@ Architecture decision records (ADRs): one short file per decision that is expens
 | [0034](0034-privacy-first-web-statement-analyser.md) | Privacy-first web statement analyser | Accepted |
 | [0035](0035-group-sync-through-the-backend.md) | Group sync through the backend, not a separate server | Accepted |
 | [0036](0036-edit-delete-and-hide-transactions.md) | Editing, deleting and hiding transactions | Accepted |
+| [0038](0038-group-sync-quotas.md) | Quotas for group sync: spaces per licence, what a space stores, members who never pull | Accepted |
