@@ -1,6 +1,6 @@
 # 0035. Group sync through the backend
 
-Date: 2026-11-28 · Status: Accepted · Replaces the hosting part of [0033](0033-group-sync-server-on-celld.md) · Builds on [0031](0031-group-budgets.md) and [0032](0032-annual-licence.md)
+Date: 2026-11-28 · Status: Accepted; what the server sees amended by [0037](0037-group-sync-batches-sealed-whole.md) · Replaces the hosting part of [0033](0033-group-sync-server-on-celld.md) · Builds on [0031](0031-group-budgets.md) and [0032](0032-annual-licence.md)
 
 The owner decided this on 28 November 2026. The routes are written, reviewed twice and merged into the backend's `dev` branch ([pesaclarity-backend #77](https://github.com/pesaclarity/pesaclarity-backend/pull/77)). Nothing is deployed, and nobody can use it yet.
 
@@ -23,7 +23,7 @@ Hosting it means new things to look after: two nodes of beta software, a domain,
 
 The protocol and every privacy rule:
 
-- The server stores and passes on what the phones send and **never opens it**. It has no keys, never parses a batch and merges nothing. The entries in a batch are sealed. 0033 called this "ciphertext only"; that is not quite what the app sends today (see [What the server sees](#what-the-server-sees)).
+- The server stores and passes on what the phones send and **never opens it**. It has no keys, never parses a batch and merges nothing. 0033 called this "ciphertext only"; the app first sent the true length and the file's header in clear, and since [0037](0037-group-sync-batches-sealed-whole.md) it seals each batch whole (see [What the server sees](#what-the-server-sees)).
 - Members sign each request with their space member key. A forged, stale or repeated request is refused.
 - The owner's licence (0032) is checked offline. Only "valid until" is kept. When it runs out the space is **read-only**: pulls work, pushes and new members are refused, and the owner can still remove a member.
 - Batches are padded to 1, 2, 4 … 1024 KiB.
@@ -44,13 +44,11 @@ The protocol and every privacy rule:
 
 The same as in 0033: the space id, member key ids (who sent each batch and who it is for), batch sizes and times, and the address each request comes from. Ids and keys are random and not linked to an email or an account. The address is used for the flood limit, in memory only.
 
-**What can be read in a stored batch.** The server never reads a batch, but not all of what it stores is ciphertext. Checked in pesaclarity-app (`padForSync` and `ShareCodec`):
+**What can be read in a stored batch: nothing but its size step,** since [0037](0037-group-sync-batches-sealed-whole.md). A batch is now one byte that says its format, 16 random bytes and one AES-256-GCM ciphertext, exactly 1, 2, 4 … 1024 KiB long. The ciphertext holds the file's true length, the `.pcshare` file with its header (the space id, the file id, the sender's and recipient's member ids, which space key sealed it, the phone's time, and a new space key when the Owner replaced it) and the padding. Its key comes from the X25519 secret of the sender's and the recipient's member keys, so no one else can open it, the server and the other members included. The batch id the server is given is a random id of its own.
 
-- **The true size.** The app pads a batch to 1, 2, 4 … 1024 KiB, but writes the file's real length in the first 4 bytes, in clear. So the padding hides the size from someone watching the network, not from the server or anyone who reads its storage.
-- **The file's header.** A `.pcshare` file starts with a header in clear: the ids of the space, the file, the sender and the recipient (random ids; the member ids are not the signing keys), which space key sealed it (a number that goes up each time the owner replaces the key, which the app does after removing a member), and the phone's time when the update was made. When the key is replaced, the new key travels in the header too, sealed to the recipient.
-- **Sealed:** everything else. The entries themselves (transactions, amounts, names, categories, notes) are compressed and sealed with AES-256-GCM to the one member the file is for. The header cannot be changed without the file failing to open.
+So the server learns, from the requests alone, who sends to whom, when, and each batch's size step, and when the Owner removes a member, because it is told so. It does not learn an update's true size within its step, the members' ids inside the space, or how often the space key was replaced beyond those removals. It cannot read an entry.
 
-So by reading what it stores, the server could learn how big each update really is, how often a space's key was replaced, and the members' ids inside the space, on top of what the list above already gives it. It cannot read an entry.
+**Before 0037**, as this record first found (pesaclarity-app `origin/dev` on 28 November, `padForSync` and `ShareCodec`), the app wrote the file's real length in the first 4 bytes, in clear, and the file's header in clear, with only the entries sealed. No released build sent a batch (group sync is off in every build) and nothing was deployed, so no server outside testing held one.
 
 **New here:** Google's request log for Cloud Run records each request's URL, which holds the space id (and a member's key when a member is added or removed), and the caller's address, for 30 days by default. 0033 allows no address in logs beyond 7 days. So these routes must be left out of that log before sync is turned on, as 0024 did for the update check and crash reports.
 
@@ -67,8 +65,8 @@ So by reading what it stores, the server could learn how big each update really 
 2. **Licence issuing (0032).** Nothing issues a licence yet. The server checks the planned format, and a small command mints test licences.
 3. **The app must hold a licence.** A test build with sync on sends the text `dev` today, which the server refuses.
 4. **By the owner, on the hosting:** set the licence public key; leave the sync routes out of Google's request log; move the vault's blob store to R2 first (the server reads from one store at a time); put the purge job on the new image.
-5. **Privacy policy 2.6** before sync is offered to anyone, as 0031 decided: our server gains a job and holds a new kind of data. It must say what is readable in a stored batch, as above, unless that is changed first.
-6. **The owner's call: hide the size and the header, or accept them.** Hiding them needs a change to the app's format, not to the server: for example sealing the padded batch as a whole, so the length and the header are inside the seal. The server would store the new batches as it stores these.
+5. **Privacy policy 2.6** before sync is offered to anyone, as 0031 decided: our server gains a job and holds a new kind of data. It must say what the server sees, as above: since 0037, nothing in a stored batch but its size step.
+6. **The size and the header: hidden, decided in 0037.** The owner chose to hide them on 29 November 2026. [0037](0037-group-sync-batches-sealed-whole.md) seals each padded batch whole, with the length and the header inside the seal; only the app changes, and the server stores the new batches as it stored the old ones.
 
 ## Consequences
 
