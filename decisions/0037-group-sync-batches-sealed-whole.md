@@ -92,7 +92,7 @@ So, compared with 0035, it no longer learns how big an update really is within i
 - Each batch is sealed twice: the outer seal hides the header and the length, the inner one ties the entries to the space key as before. Each phone does one more AES-GCM pass per batch, and 37 bytes of each step go to the prefix, the tag and the length.
 - A test server's batches can no longer be read for debugging without a member's keys.
 - A batch from an unknown signing key that is not a batch at all now waits, bounded by the limits above, where format 1 could pass it over at once.
-- Built in [pesaclarity-app #PR](https://github.com/pesaclarity/pesaclarity-app/pulls), with tests for every role as recipient, a removed member, the wrong recipient, tampering at every byte position class, every size step, the stored bytes searched for the space id, member ids, epoch and length, the old waiting files, and the app's `GroupSync` against its fake server and against the backend.
+- Built in [pesaclarity-app #490](https://github.com/pesaclarity/pesaclarity-app/pull/490), not merged yet. Its tests cover every role as sender and recipient, a removed member, the wrong recipient, a change to any byte, every size step, the stored bytes searched for the space id, the member ids, the epoch and the length, the waiting files of an older version, and the app's `GroupSync` against its fake server and against the backend's `dev`.
 
 ## Alternatives considered
 
