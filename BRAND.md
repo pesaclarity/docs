@@ -18,7 +18,7 @@ Pesa Clarity is an independent project. It shares no brand, code or ownership wi
   - environment variables, such as `PESACLARITY_API_URL`;
   - the HTTP header `X-Pesaclarity-Integrity`;
   - class names, channel names, storage keys and other names in code, such as `PesaClarityApp` and `pesaclarity.db.key.v1`.
-- Working name until after the proof of concept (see the spec's open questions). Check Kenyan trademark (KIPI) and Play Store availability before launch. An unrelated GitHub project, `Jenn-mawia/PesaClarity-Dashboard`, already uses the name.
+- Working name until after the proof of concept (see the spec's open questions). The app is live on Google Play under this name; check Kenyan trademark (KIPI) before any rename. An unrelated GitHub project, `Jenn-mawia/PesaClarity-Dashboard`, already uses the name.
 
 ## Promise and voice
 
